@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>求深宵與拂曉的直線距離 / The Line Between Midnight and Dawn</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* 背景星空與漸層 */
+    :root{--mid:#071022;--dawn:#FFF8E6;}
+    body{font-family:Inter, Noto Sans TC, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;}
+    .starfield{background: radial-gradient(ellipse at bottom, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0) 40%), linear-gradient(180deg,var(--mid) 0%, #0f1630 60%, #0f1217 100%);}
+    .hline{height:2px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.35), rgba(255,255,255,0.02));}
+    .card-glow{box-shadow:0 6px 24px rgba(10,12,20,0.6); border:1px solid rgba(255,255,255,0.04);}
+    .soft-gold{background:linear-gradient(90deg, rgba(255,247,220,0.04), rgba(255,241,200,0.02));}
+    .typewriter{overflow:hidden;white-space:nowrap}
+    .line-sep{width:100%;height:1px;background:linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent)}
+  </style>
+</head>
+<body class="min-h-screen text-gray-100 starfield selection:bg-indigo-700 selection:text-white">
+  <!-- 首屏 -->
+  <header class="min-h-screen flex items-center justify-center relative">
+    <div class="absolute inset-0 opacity-40" style="background:linear-gradient(180deg, rgba(5,10,20,0.65), rgba(5,10,20,0.9));backdrop-filter:blur(2px);"></div>
+    <div class="container mx-auto px-6 z-10 text-center">
+      <div class="max-w-2xl mx-auto">
+        <h1 class="text-3xl md:text-5xl font-serif tracking-tight leading-tight mb-4">求深宵與拂曉的直線距離</h1>
+        <p class="text-sm md:text-base opacity-80 mb-8">The Line Between Midnight and Dawn</p>
+        <div class="mx-auto w-64 h-1 soft-gold rounded-full mb-8"></div>
+        <button id="enterBtn" class="px-6 py-3 rounded-2xl bg-white/6 hover:bg-white/8 border border-white/6 backdrop-blur-sm transition">✦ ENTER THE DISTANCE</button>
+        <p class="mt-10 text-xs opacity-70">A place between hours—stories that breathe in the space where night meets light.</p>
+      </div>
+    </div>
+    <!-- 星點動態（純 css dots） -->
+    <div aria-hidden class="absolute inset-0 pointer-events-none">
+      <svg width="100%" height="100%" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1"><stop offset="0%" stop-color="#fff" stop-opacity="0.06"/><stop offset="100%" stop-color="#fff" stop-opacity="0.0"/></linearGradient>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#g1)"></rect>
+      </svg>
+    </div>
+    <div class="absolute bottom-6 left-6 text-xs opacity-50">© The Line Between Midnight and Dawn</div>
+  </header>
+
+  <main class="bg-gradient-to-b from-[#071022] via-[#0b1220] to-[#071022] text-gray-100">
+    <!-- 關於群組 -->
+    <section id="about" class="py-20">
+      <div class="container mx-auto px-6">
+        <div class="max-w-3xl mx-auto text-center">
+          <h2 class="text-2xl font-serif mb-4">在黑與光之間 / Between Night and Light</h2>
+          <div class="line-sep mb-6"></div>
+          <p class="mb-4 text-lg leading-relaxed">這裡並非夜，也非黎明。我們存在於兩者之間，在尚未醒來的片刻裡，說出不被聽見的故事。</p>
+          <p class="text-sm opacity-80">This is not night, nor dawn. It’s the moment before awakening, where voices remain unspoken.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 世界觀 -->
+    <section id="world" class="py-20">
+      <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+        <div class="md:col-span-1 flex flex-col items-center">
+          <div class="h-0.5 w-full bg-gradient-to-r from-transparent via-white/10 to-transparent mb-6"></div>
+          <div class="w-1/2 h-0.5 bg-white/6 rotate-0"></div>
+          <div class="mt-6 text-center opacity-80 text-sm">那條線 / The Line</div>
+        </div>
+        <div class="md:col-span-2 space-y-6">
+          <article class="card-glow p-6 rounded-2xl soft-gold">
+            <h3 class="font-semibold text-lg">深宵｜The Hour of Silence</h3>
+            <p class="mt-2 text-sm opacity-85">黑暗仍有溫度，街燈成了遠方的眼睛。小說、對戲、未說出口的告白，像潮水一樣在心裡翻湧。</p>
+          </article>
+
+          <article class="card-glow p-6 rounded-2xl soft-gold">
+            <h3 class="font-semibold text-lg">界線｜The Distance Between</h3>
+            <p class="mt-2 text-sm opacity-85">在這裡，時間被拉直成一道光。角色與中之各自呼吸，故事在邊緣長出形狀。</p>
+          </article>
+
+          <article class="card-glow p-6 rounded-2xl soft-gold">
+            <h3 class="font-semibold text-lg">拂曉｜The First Light</h3>
+            <p class="mt-2 text-sm opacity-85">夢醒未醒之時，誰還記得自己的名字？黎明是一種選擇，有些距離，只有在光中溶解。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 人設區 -->
+    <section id="cast" class="py-20 bg-gradient-to-b from-[#071022] via-[#0b1220] to-[#08121a]">
+      <div class="container mx-auto px-6">
+        <h2 class="text-2xl font-serif text-center mb-8">存在的輪廓 / Characters</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Card 1 -->
+          <div class="p-6 rounded-2xl card-glow bg-gradient-to-b from-white/2 to-white/1/0 hover:scale-105 transition transform">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <div class="text-lg font-semibold">柳余 / Liu Yu</div>
+                <div class="text-xs opacity-70">17 • 高中生、網路作家</div>
+              </div>
+              <div class="text-sm opacity-60">✦ 夢境 / 光</div>
+            </div>
+            <p class="text-sm opacity-85">夢與現實之間的溫柔觀察者。筆下常有未醒的場景，習慣用文字讓時間停頓。</p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="p-6 rounded-2xl card-glow">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <div class="text-lg font-semibold">沈槿 / Shen Jin</div>
+                <div class="text-xs opacity-70">18 • 駭客 / 自由接案</div>
+              </div>
+              <div class="text-sm opacity-60">✦ 控制 / 夜</div>
+            </div>
+            <p class="text-sm opacity-85">懶散而冷靜，擅於在黑暗裡拉出邊界。話語總帶點調侃，但眼裡藏著不易觸碰的深。</p>
+          </div>
+
+          <!-- Card 3 (placeholder) -->
+          <div class="p-6 rounded-2xl card-glow">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <div class="text-lg font-semibold">空位 / Vacant</div>
+                <div class="text-xs opacity-70">開放人設 • 等你填寫</div>
+              </div>
+              <div class="text-sm opacity-60">✦ 等待 / 線</div>
+            </div>
+            <p class="text-sm opacity-85">每個角色都是一條未被畫好的線—我們在等待新的光點來過渡。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 加入與群規 -->
+    <section id="join" class="py-20">
+      <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+        <div>
+          <h2 class="text-2xl font-serif mb-4">光線的邊界 / Join & Guidelines</h2>
+          <p class="text-sm opacity-80 mb-6">Before you cross the line, remember—</p>
+          <div class="hline mb-6"></div>
+          <div class="space-y-3 text-sm">
+            <p>1. 尊重角色與中之界限。<br><span class="opacity-70 text-xs">Respect the line between character and self.</span></p>
+            <p>2. 不控戲、不搶戲，保留角色自由。<br><span class="opacity-70 text-xs">No control play. Let stories breathe.</span></p>
+            <p>3. 此地以故事為橋，不以現實為界。<br><span class="opacity-70 text-xs">Fiction bridges us—reality stays outside.</span></p>
+            <p>4. 夜深請自留一盞燈。<br><span class="opacity-70 text-xs">Keep a light for the dark hours.</span></p>
+          </div>
+        </div>
+        <div class="p-6 rounded-2xl card-glow soft-gold">
+          <h3 class="font-semibold mb-2">How to join</h3>
+          <ol class="list-decimal list-inside text-sm opacity-90">
+            <li>填寫人設單（名稱／年齡／關鍵詞）。</li>
+            <li>在入群介紹寫下你想扮演的語氣與尺度。</li>
+            <li>閱讀並同意群規後，向管理員提交申請。</li>
+          </ol>
+          <div class="mt-6 text-xs opacity-70">連結：Discord / LINE（放上邀請連結）</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 結尾 -->
+    <section id="closing" class="py-20 bg-gradient-to-b from-[#071022] to-[#f7ecd6] text-gray-900">
+      <div class="container mx-auto px-6 text-center">
+        <div class="max-w-2xl mx-auto p-12 rounded-2xl card-glow bg-white/3 backdrop-blur-sm">
+          <h3 class="text-xl font-serif mb-4">拂曉將至 / The Distance Fades</h3>
+          <p class="mb-4">深宵將盡，拂曉未臨。此刻，我們仍存在於線上。</p>
+          <p class="text-sm opacity-75">Between night and dawn, we are still here.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-6 text-center text-xs opacity-60">© The Line Between Midnight and Dawn • Created by your group</footer>
+
+  <script>
+    // Enter 按鈕滑動到 about
+    document.getElementById('enterBtn')?.addEventListener('click', function(){
+      document.getElementById('about').scrollIntoView({behavior:'smooth'});
+    });
+
+    // IntersectionObserver 文字淡入
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting) e.target.classList.add('animate-fadeIn','opacity-100','translate-y-0');
+      });
+    },{threshold:0.15});
+
+    document.querySelectorAll('section').forEach(s=>{
+      s.classList.add('opacity-0','translate-y-6','transition','duration-700');
+      obs.observe(s);
+    });
+
+    // small helper animations (tailwind plugin not required)
+    const style = document.createElement('style');
+    style.innerHTML = `@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}} .animate-fadeIn{animation:fadeIn 0.8s ease forwards}`;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
